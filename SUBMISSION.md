@@ -12,13 +12,13 @@
 - [Конфигурация Quality CI](.github/workflows/01-quality.yaml) · [запуски Quality CI](https://github.com/ujsss1/deadline-planner/actions/workflows/01-quality.yaml).
 - Сборка с анализаторами завершается ошибкой при предупреждениях C#. Функциональные проверки контролируют приоритет задач, лимиты по дням, соблюдение сроков, ошибки во входных данных и числа в HTML.
 - В журнале задания «Сборка и проверки планировщика» видны команды, диагностика сборки и результат каждой из восьми проверок.
-- Локальная сборка прошла без предупреждений, восемь проверок прошли. Ссылка на успешный запуск будет добавлена после публикации в ветке `main`.
+- Сборка прошла без предупреждений, восемь функциональных проверок завершились успешно. [Успешный запуск Quality CI для коммита с кодом проекта](https://github.com/ujsss1/deadline-planner/actions/runs/47608816692).
 
 ## Project CI — полезное действие
 
 - Workflow запускается при push в `main` или вручную. [Конфигурация Project CI](.github/workflows/02-project.yaml) · [запуски Project CI](https://github.com/ujsss1/deadline-planner/actions/workflows/02-project.yaml) · [входной JSON](data/deadline-plan.json).
 - Планировщик распределяет работу по датам и создаёт `deadline-plan.html`. В отчёте к примеру виден дефицит в 35 минут по задачам со сроками внутри периода.
-- В карточке успешного запуска на вкладке Actions открой артефакт `deadline-plan` и распакуй из него `deadline-plan.html`. Ссылки на запуск и артефакт будут добавлены после прогона на GitHub.
+- В артефакте `deadline-plan` находится файл `deadline-plan.html`. Содержимое отчёта из CI сверено с результатом локального запуска на тех же данных. [Успешный запуск Project CI](https://github.com/ujsss1/deadline-planner/actions/runs/47608816710) · [скачать артефакт](https://github.com/ujsss1/deadline-planner/actions/runs/47608816710/artifacts/15970093115).
 
 ## Декларация моделей ИИ
 
