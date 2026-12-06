@@ -1,0 +1,30 @@
+name: Quality CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Сборка и проверки планировщика
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@v7
+
+      - name: Подготовить .NET SDK 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+
+      - name: Собрать код с анализаторами и считать предупреждения ошибками
+        run: dotnet build tests/DeadlinePlanner.Checks -c Release -warnaserror
+
+      - name: Проверить распределение минут, валидацию и HTML
+        run: dotnet run --project tests/DeadlinePlanner.Checks -c Release --no-build

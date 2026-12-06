@@ -1,0 +1,35 @@
+name: Project CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Собрать и сохранить учебный план
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@v7
+
+      - name: Подготовить .NET SDK 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+
+      - name: Распределить задачи и сформировать HTML-отчёт
+        run: dotnet run --project src/DeadlinePlanner -c Release -- data/deadline-plan.json dist/deadline-plan.html
+
+      - name: Сохранить HTML-отчёт
+        uses: actions/upload-artifact@v7
+        with:
+          name: deadline-plan
+          path: dist/deadline-plan.html
+          if-no-files-found: error
+          retention-days: 30
